@@ -1,0 +1,67 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { Compass, PlaneTakeoff, Sparkles } from 'lucide-react'
+import { Layout } from '../components/layout/Layout'
+import { Card } from '../components/common/Card'
+import { RegisterForm } from '../components/auth/RegisterForm'
+import { Button } from '../components/common/Button'
+
+export function Register() {
+  return (
+    <Layout>
+      <div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-[1fr_1.1fr]">
+        <Card className="hidden overflow-hidden border-0 bg-gradient-to-br from-primary-600 via-primary-700 to-dark-900 p-0 text-white md:block">
+          <div className="relative h-full min-h-[32rem] p-8">
+            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-white/20 blur-3xl" />
+            <div className="absolute -left-20 bottom-0 h-52 w-52 rounded-full bg-secondary-300/20 blur-3xl" />
+            <div className="relative space-y-6">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
+                <Sparkles className="h-3.5 w-3.5" />
+                Build unforgettable journeys
+              </p>
+              <h1 className="text-4xl font-extrabold leading-tight">
+                Create an account
+                <br />
+                and launch your first route.
+              </h1>
+              <p className="max-w-sm text-sm text-slate-100">
+                Personalized places, optimized daily plans, downloadable PDFs, and one-click share
+                cards.
+              </p>
+              <div className="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-3 text-sm">
+                <PlaneTakeoff className="h-5 w-5 text-secondary-200" />
+                Generate a complete itinerary in minutes.
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="space-y-5 border-dark-100 bg-white/95 p-6 shadow-xl shadow-dark-100/60 sm:p-8">
+          <div className="space-y-2">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-secondary-500 text-dark-900">
+              <Compass className="h-5 w-5" />
+            </div>
+            <h1 className="text-2xl font-bold text-dark-900">Create account</h1>
+            <p className="text-sm text-dark-600">Start planning, saving, and sharing trips.</p>
+          </div>
+          <RegisterForm />
+          <div className="rounded-xl bg-dark-50 p-3">
+            <p className="text-sm text-dark-600">
+              Already registered?{' '}
+              <Link className="font-semibold text-primary-600 hover:text-primary-700" to="/login">
+                Login
+              </Link>
+            </p>
+          </div>
+          <Link to="/">
+            <Button variant="ghost" className="w-full">
+              Back to home
+            </Button>
+          </Link>
+        </Card>
+      </div>
+    </Layout>
+  )
+}
+
+export default Register
