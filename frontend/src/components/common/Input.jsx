@@ -18,7 +18,7 @@ export const Input = React.forwardRef(
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
-          className={`h-11 w-full rounded-lg border border-dark-200 bg-white px-3 text-sm text-dark-900 shadow-sm outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 disabled:cursor-not-allowed disabled:bg-dark-50 ${
+          className={`h-12 w-full rounded-xl border border-dark-200 bg-white/95 px-3 text-base text-dark-900 shadow-sm outline-none transition-all duration-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-200 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.14)] sm:h-11 sm:text-sm disabled:cursor-not-allowed disabled:bg-dark-50 ${
             error ? 'border-rose-400 focus:border-rose-400 focus:ring-rose-200' : ''
           } ${className}`}
           {...props}

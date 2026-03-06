@@ -6,25 +6,40 @@ import { Card } from '../components/common/Card'
 import { RegisterForm } from '../components/auth/RegisterForm'
 import { Button } from '../components/common/Button'
 
+const OrbScene = React.lazy(() => import('../components/effects/OrbScene'))
+
 export function Register() {
   return (
     <Layout>
       <div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-[1fr_1.1fr]">
+        <Card className="reveal-up overflow-hidden border-primary-200/60 bg-gradient-to-br from-primary-700 via-primary-800 to-dark-900 p-4 text-white md:hidden">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
+            <Sparkles className="h-3.5 w-3.5" />
+            Build unforgettable journeys
+          </p>
+          <p className="mt-3 text-sm text-primary-100">
+            Create your profile and start generating AI-powered itineraries in minutes.
+          </p>
+        </Card>
+
         <Card className="hidden overflow-hidden border-0 bg-gradient-to-br from-primary-600 via-primary-700 to-dark-900 p-0 text-white md:block">
+          <React.Suspense fallback={null}>
+            <OrbScene primaryColor="#0ea5e9" secondaryColor="#facc15" speed={0.0022} />
+          </React.Suspense>
           <div className="relative h-full min-h-[32rem] p-8">
             <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-white/20 blur-3xl" />
             <div className="absolute -left-20 bottom-0 h-52 w-52 rounded-full bg-secondary-300/20 blur-3xl" />
             <div className="relative space-y-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
+              <p className="reveal-up inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
                 <Sparkles className="h-3.5 w-3.5" />
                 Build unforgettable journeys
               </p>
-              <h1 className="text-4xl font-extrabold leading-tight">
+              <h1 className="reveal-up-delay-1 text-4xl font-extrabold leading-tight">
                 Create an account
                 <br />
                 and launch your first route.
               </h1>
-              <p className="max-w-sm text-sm text-slate-100">
+              <p className="reveal-up-delay-2 max-w-sm text-sm text-slate-100">
                 Personalized places, optimized daily plans, downloadable PDFs, and one-click share
                 cards.
               </p>
@@ -36,7 +51,7 @@ export function Register() {
           </div>
         </Card>
 
-        <Card className="space-y-5 border-dark-100 bg-white/95 p-6 shadow-xl shadow-dark-100/60 sm:p-8">
+        <Card className="reveal-up-delay-1 space-y-5 border-dark-100 bg-white/95 p-6 shadow-xl shadow-dark-100/60 sm:p-8">
           <div className="space-y-2">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-secondary-500 text-dark-900">
               <Compass className="h-5 w-5" />

@@ -6,6 +6,7 @@ TravelMate is a full-stack itinerary planning app with AI-based POI ranking, opt
 - AI-powered POI ranking and clustering
 - Google Maps route visualization with polyline decoding
 - Day-by-day itinerary planning
+- Lightweight Three.js hero animation for landing/auth experience
 - JWT auth with access + refresh token flow
 - Shareable itinerary day cards
 - Avatar customization

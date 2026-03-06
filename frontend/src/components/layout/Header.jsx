@@ -19,7 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-dark-100/60 bg-white/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="inline-flex items-center gap-2 text-dark-900">
-          <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-400 shadow-sm ring-1 ring-primary-200">
+          <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-400 shadow-sm ring-1 ring-primary-200 transition-transform hover:scale-105">
             {logoBroken ? (
               <span className="text-xs font-bold text-dark-900">TM</span>
             ) : (
@@ -89,7 +89,7 @@ export function Header() {
           )}
         </div>
       </div>
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-4 pb-3 md:hidden sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-2 overflow-x-auto px-4 pb-3 md:hidden sm:px-6 lg:px-8">
         <NavLink to="/" className={navItemClass}>
           Home
         </NavLink>
@@ -98,6 +98,9 @@ export function Header() {
         </NavLink>
         <NavLink to="/itineraries" className={navItemClass}>
           Saved
+        </NavLink>
+        <NavLink to="/profile" className={navItemClass}>
+          Profile
         </NavLink>
       </div>
     </header>

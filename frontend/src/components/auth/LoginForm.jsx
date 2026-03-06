@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { useNavigate, useLocation } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { Alert } from '../common/Alert'
 import { Button } from '../common/Button'
@@ -18,6 +19,7 @@ export function LoginForm() {
   const location = useLocation()
   const { login } = useAuth()
   const [formError, setFormError] = React.useState('')
+  const [showPassword, setShowPassword] = React.useState(false)
 
   const {
     register,
@@ -72,13 +74,25 @@ export function LoginForm() {
       <Input
         label="Password"
         id="password"
-        type="password"
+        type={showPassword ? 'text' : 'password'}
         autoComplete="current-password"
         required
         aria-required="true"
         error={errors.password?.message}
         {...register('password')}
       />
+
+      <div className="flex items-center justify-between gap-3 text-xs text-dark-600">
+        <button
+          type="button"
+          className="inline-flex items-center gap-1 rounded-full border border-dark-200 bg-white px-2.5 py-1 hover:border-primary-200 hover:bg-primary-50"
+          onClick={() => setShowPassword((value) => !value)}
+        >
+          {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+          {showPassword ? 'Hide password' : 'Show password'}
+        </button>
+        <span>Secure JWT login</span>
+      </div>
 
       <Button type="submit" className="w-full" disabled={isSubmitting}>
         {isSubmitting ? 'Signing in...' : 'Login'}
