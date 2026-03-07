@@ -36,18 +36,15 @@ export function Home() {
     {
       title: 'Share-ready cards',
       text: 'Share day-by-day trip cards directly to social apps or copy clean text snippets.',
-      accent: 'from-violet-500 to-violet-700',
+      accent: 'from-dark-500 to-dark-700',
     },
   ]
 
   return (
     <Layout>
-      <section className="relative overflow-hidden rounded-[2rem] border border-dark-700/20 bg-gradient-to-br from-dark-900 via-primary-900 to-dark-800 p-6 text-white shadow-2xl shadow-primary-300/30 sm:p-10">
-        <React.Suspense fallback={null}>
-          <OrbScene className="hidden md:block" />
-        </React.Suspense>
+      <section className="relative overflow-hidden rounded-[2rem] border border-dark-700/20 bg-gradient-to-br from-dark-900 via-primary-900 to-dark-800 p-6 text-white shadow-2xl shadow-dark-800/30 sm:p-10">
         <div className="absolute -right-14 -top-14 h-56 w-56 rounded-full bg-primary-300/30 blur-3xl" />
-        <div className="absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-secondary-300/30 blur-3xl" />
+        <div className="absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-secondary-300/20 blur-3xl" />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
             <p className="reveal-up inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-primary-100 shadow-sm backdrop-blur">
@@ -88,12 +85,25 @@ export function Home() {
             </div>
           </div>
 
-          <div className="float-soft glow-soft relative hidden min-h-[330px] rounded-3xl border border-white/20 bg-white/5 backdrop-blur md:block">
+          <div className="float-soft glow-soft relative hidden min-h-[330px] overflow-hidden rounded-3xl border border-white/20 bg-white/5 backdrop-blur md:block">
+            <React.Suspense fallback={null}>
+              <OrbScene
+                variant="hero"
+                speed={0.0021}
+                particleCount={180}
+                className="opacity-85"
+                primaryColor="#7aa1b8"
+                secondaryColor="#c3a563"
+              />
+            </React.Suspense>
             <div className="absolute left-4 top-4 rounded-full border border-white/25 bg-dark-900/40 px-3 py-1 text-xs text-primary-100">
-              Three.js fun mode
+              Three.js orbit lab
+            </div>
+            <div className="absolute bottom-4 left-4 max-w-[16rem] rounded-2xl border border-white/20 bg-dark-900/45 px-3 py-2 text-xs text-slate-200">
+              Move your cursor to bend the orbit and satellites in real time.
             </div>
             <div className="absolute bottom-4 right-4 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs text-primary-100">
-              Interactive orbit
+              Interactive fun
             </div>
           </div>
         </div>

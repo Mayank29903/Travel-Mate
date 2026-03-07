@@ -1,19 +1,34 @@
 import React from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Compass, LogOut, UserCircle2 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { Button } from '../common/Button'
 
-const navItemClass = ({ isActive }) =>
-  `rounded-full px-3 py-2 text-sm font-medium transition ${
+const navItemClass = (isActive) =>
+  `rounded-full px-3 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${
     isActive
-      ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-sm'
-      : 'text-dark-700 hover:bg-white hover:text-dark-900'
+      ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-sm hover:from-primary-600 hover:to-primary-700 hover:shadow'
+      : 'text-dark-700 hover:bg-white hover:text-dark-900 hover:shadow-sm'
   }`
 
 export function Header() {
   const { isAuthenticated, user, logout } = useAuth()
   const [logoBroken, setLogoBroken] = React.useState(false)
+  const location = useLocation()
+
+  const pendingProtectedPath =
+    location.pathname === '/login' && typeof location.state?.from === 'string'
+      ? location.state.from
+      : ''
+  const activePath = pendingProtectedPath || location.pathname
+
+  const isHomeActive = activePath === '/'
+  const isPlannerActive = activePath === '/planner' || activePath.startsWith('/map')
+  const isSavedActive =
+    activePath === '/itineraries' ||
+    activePath.startsWith('/itineraries/') ||
+    activePath.startsWith('/itinerary/')
+  const isProfileActive = activePath === '/profile' || activePath.startsWith('/profile/')
 
   return (
     <header className="sticky top-0 z-30 border-b border-dark-100/60 bg-white/75 backdrop-blur-xl">
@@ -38,18 +53,18 @@ export function Header() {
           className="hidden items-center gap-1 rounded-full border border-dark-100/70 bg-white/90 p-1 shadow-sm md:flex"
           aria-label="Primary"
         >
-          <NavLink to="/" className={navItemClass}>
+          <Link to="/" className={navItemClass(isHomeActive)}>
             Home
-          </NavLink>
-          <NavLink to="/planner" className={navItemClass}>
+          </Link>
+          <Link to="/planner" className={navItemClass(isPlannerActive)}>
             Planner
-          </NavLink>
-          <NavLink to="/itineraries" className={navItemClass}>
+          </Link>
+          <Link to="/itineraries" className={navItemClass(isSavedActive)}>
             Saved
-          </NavLink>
-          <NavLink to="/profile" className={navItemClass}>
+          </Link>
+          <Link to="/profile" className={navItemClass(isProfileActive)}>
             Profile
-          </NavLink>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -90,18 +105,18 @@ export function Header() {
         </div>
       </div>
       <div className="mx-auto flex w-full max-w-7xl items-center gap-2 overflow-x-auto px-4 pb-3 md:hidden sm:px-6 lg:px-8">
-        <NavLink to="/" className={navItemClass}>
+        <Link to="/" className={navItemClass(isHomeActive)}>
           Home
-        </NavLink>
-        <NavLink to="/planner" className={navItemClass}>
+        </Link>
+        <Link to="/planner" className={navItemClass(isPlannerActive)}>
           Planner
-        </NavLink>
-        <NavLink to="/itineraries" className={navItemClass}>
+        </Link>
+        <Link to="/itineraries" className={navItemClass(isSavedActive)}>
           Saved
-        </NavLink>
-        <NavLink to="/profile" className={navItemClass}>
+        </Link>
+        <Link to="/profile" className={navItemClass(isProfileActive)}>
           Profile
-        </NavLink>
+        </Link>
       </div>
     </header>
   )

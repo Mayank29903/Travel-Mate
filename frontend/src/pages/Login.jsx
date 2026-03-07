@@ -22,13 +22,20 @@ export function Login() {
           </p>
         </Card>
 
-        <Card className="hidden overflow-hidden border-0 bg-dark-900 p-0 text-white md:block">
+        <Card className="hidden overflow-hidden border-0 bg-gradient-to-br from-dark-900 via-primary-900 to-dark-800 p-0 text-white md:block">
           <React.Suspense fallback={null}>
-            <OrbScene />
+            <OrbScene
+              variant="auth"
+              speed={0.0019}
+              particleCount={150}
+              className="opacity-80"
+              primaryColor="#6f8ea3"
+              secondaryColor="#b69959"
+            />
           </React.Suspense>
           <div className="relative h-full min-h-[32rem] p-8">
-            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-primary-400/30 blur-3xl" />
-            <div className="absolute -left-20 bottom-0 h-52 w-52 rounded-full bg-secondary-400/20 blur-3xl" />
+            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-primary-400/20 blur-3xl" />
+            <div className="absolute -left-20 bottom-0 h-52 w-52 rounded-full bg-secondary-400/15 blur-3xl" />
             <div className="relative space-y-6">
               <p className="reveal-up inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -45,6 +52,9 @@ export function Login() {
               <div className="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-3 text-sm">
                 <MapPinned className="h-5 w-5 text-secondary-300" />
                 Live map routes and itinerary cards ready for sharing.
+              </div>
+              <div className="inline-flex rounded-full border border-white/20 bg-dark-900/40 px-3 py-1 text-xs text-slate-200">
+                Subtle Three.js background enabled
               </div>
             </div>
           </div>

@@ -12,7 +12,7 @@ export function Register() {
   return (
     <Layout>
       <div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-[1fr_1.1fr]">
-        <Card className="reveal-up overflow-hidden border-primary-200/60 bg-gradient-to-br from-primary-700 via-primary-800 to-dark-900 p-4 text-white md:hidden">
+        <Card className="reveal-up overflow-hidden border-primary-200/60 bg-gradient-to-br from-primary-800 via-primary-900 to-dark-900 p-4 text-white md:hidden">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
             <Sparkles className="h-3.5 w-3.5" />
             Build unforgettable journeys
@@ -22,13 +22,20 @@ export function Register() {
           </p>
         </Card>
 
-        <Card className="hidden overflow-hidden border-0 bg-gradient-to-br from-primary-600 via-primary-700 to-dark-900 p-0 text-white md:block">
+        <Card className="hidden overflow-hidden border-0 bg-gradient-to-br from-primary-800 via-primary-900 to-dark-900 p-0 text-white md:block">
           <React.Suspense fallback={null}>
-            <OrbScene primaryColor="#0ea5e9" secondaryColor="#facc15" speed={0.0022} />
+            <OrbScene
+              variant="auth"
+              primaryColor="#7aa1b8"
+              secondaryColor="#c3a563"
+              speed={0.0018}
+              particleCount={150}
+              className="opacity-80"
+            />
           </React.Suspense>
           <div className="relative h-full min-h-[32rem] p-8">
-            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-white/20 blur-3xl" />
-            <div className="absolute -left-20 bottom-0 h-52 w-52 rounded-full bg-secondary-300/20 blur-3xl" />
+            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-white/15 blur-3xl" />
+            <div className="absolute -left-20 bottom-0 h-52 w-52 rounded-full bg-secondary-300/15 blur-3xl" />
             <div className="relative space-y-6">
               <p className="reveal-up inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -46,6 +53,9 @@ export function Register() {
               <div className="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-3 text-sm">
                 <PlaneTakeoff className="h-5 w-5 text-secondary-200" />
                 Generate a complete itinerary in minutes.
+              </div>
+              <div className="inline-flex rounded-full border border-white/20 bg-dark-900/40 px-3 py-1 text-xs text-slate-200">
+                Subtle Three.js background enabled
               </div>
             </div>
           </div>

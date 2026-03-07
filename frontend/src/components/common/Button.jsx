@@ -7,7 +7,7 @@ const variants = {
   primary:
     'bg-gradient-to-r from-primary-500 to-primary-700 text-white shadow-sm hover:from-primary-600 hover:to-primary-800 focus-visible:ring-primary-500',
   secondary:
-    'bg-gradient-to-r from-secondary-400 to-secondary-500 text-dark-900 shadow-sm hover:from-secondary-500 hover:to-secondary-600 focus-visible:ring-secondary-500',
+    'bg-gradient-to-r from-secondary-300 to-secondary-500 text-dark-900 shadow-sm hover:from-secondary-400 hover:to-secondary-600 focus-visible:ring-secondary-500',
   outline:
     'border border-dark-200 bg-white/90 text-dark-800 hover:bg-white focus-visible:ring-dark-400',
   ghost:
