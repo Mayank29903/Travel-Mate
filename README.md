@@ -54,16 +54,6 @@ npm run dev
 - Verify frontend is running with `npm run dev` inside `frontend`.
 - Make sure `frontend/src/index.css` is imported in `frontend/src/main.jsx`.
 
-### Places/map are not showing live data
-- Check `frontend/.env`:
-  - `VITE_GOOGLE_MAPS_API_KEY=<your real key>`
-  - `VITE_API_BASE_URL=http://localhost:5000/api/v1`
-- Check `backend/.env`:
-  - `GOOGLE_MAPS_API_KEY=<your real key>`
-  - `MONGODB_URI=mongodb://localhost:27017/travelmate`
-- Start backend on port `5000` and verify `http://localhost:5000/health` returns JSON.
-- If keys are missing, app switches to demo fallback mode for place previews/routes.
-
 ## Critical notes
 - Use pure JavaScript/JSX only.
 - Do not hardcode API keys in source code.
